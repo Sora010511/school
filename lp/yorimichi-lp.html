@@ -1,0 +1,835 @@
+<title>ヨリミチ ― 20代のための無料キャリア・副業相談</title>
+<style>
+  :root {
+    --ink: #16233A;
+    --ink-2: #1E2F47;
+    --ink-3: #26384F;
+    --paper: #EDF0F5;
+    --paper-card: #FFFFFF;
+    --amber: #F2A93B;
+    --amber-deep: #B76F17;
+    --amber-glow: rgba(242, 169, 59, 0.38);
+    --text-on-paper: #1B2536;
+    --text-on-paper-soft: rgba(27, 37, 54, 0.66);
+    --text-on-ink: #F3F0E8;
+    --text-on-ink-soft: rgba(243, 240, 232, 0.68);
+    --line-on-paper: rgba(27, 37, 54, 0.12);
+    --line-on-ink: rgba(243, 240, 232, 0.16);
+    --serif: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "HG Mincho E", serif;
+    --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    --space-1: 0.5rem;
+    --space-2: 0.875rem;
+    --space-3: 1.5rem;
+    --space-4: 2.25rem;
+    --space-5: 3.5rem;
+    --space-6: 5.5rem;
+    --radius-card: 6px;
+    --radius-pill: 999px;
+    --shadow-card: 0 18px 40px -24px rgba(22, 35, 58, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text-on-paper);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.5; text-wrap: balance; margin: 0; color: inherit; }
+  p { margin: 0; }
+  a { color: inherit; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 1.5rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--amber-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .band-ink .eyebrow { color: var(--amber); }
+  .eyebrow::before {
+    content: "";
+    width: 1.4em;
+    height: 1px;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(22, 35, 58, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-on-ink);
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    gap: 1.5rem;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-on-ink);
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: var(--amber); }
+  .nav-links {
+    display: none;
+    gap: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-on-ink-soft);
+  }
+  @media (min-width: 900px) { .nav-links { display: flex; } }
+  .nav-links a { text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-on-ink); }
+  .nav-links a:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.9rem 1.75rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: #1B1204;
+    box-shadow: 0 14px 30px -10px var(--amber-glow);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -10px var(--amber-glow); }
+  .btn-sm { padding: 0.65rem 1.25rem; font-size: 0.85rem; }
+  .btn-ghost-ink {
+    background: transparent;
+    border-color: var(--line-on-ink);
+    color: var(--text-on-ink);
+  }
+  .btn-ghost-ink:hover { border-color: var(--amber); color: var(--amber); }
+  .btn-ghost-paper {
+    background: transparent;
+    border-color: var(--line-on-paper);
+    color: var(--text-on-paper);
+  }
+  .btn-ghost-paper:hover { border-color: var(--amber-deep); color: var(--amber-deep); }
+
+  /* ---------- Bands ---------- */
+  .band { padding-block: var(--space-6); position: relative; }
+  .band-ink { background: var(--ink); color: var(--text-on-ink); }
+  .band-ink-2 { background: linear-gradient(180deg, var(--ink-2), var(--ink)); color: var(--text-on-ink); }
+  .band-paper { background: var(--paper); color: var(--text-on-paper); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(ellipse 70% 55% at 82% 8%, rgba(242, 169, 59, 0.16), transparent 60%),
+      linear-gradient(175deg, #1A2941 0%, #16233A 55%, #101A2B 100%);
+    padding-top: var(--space-6);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-4); } }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+    margin-block: var(--space-3) var(--space-3);
+    color: var(--text-on-ink);
+  }
+  .hero-sub {
+    color: var(--text-on-ink-soft);
+    font-size: 1.05rem;
+    max-width: 44ch;
+    margin-bottom: var(--space-4);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: var(--space-4); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line-on-ink);
+    border: 1px solid var(--line-on-ink);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  @media (min-width: 640px) { .stat-row { grid-template-columns: repeat(4, 1fr); } }
+  .stat {
+    background: rgba(22, 35, 58, 0.55);
+    padding: 1rem 1.1rem;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--amber);
+  }
+  .stat span { font-size: 0.78rem; color: var(--text-on-ink-soft); }
+
+  /* Hero illustration (dusk scene) */
+  .scene {
+    position: relative;
+    aspect-ratio: 4 / 3.4;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line-on-ink);
+    background: linear-gradient(180deg, #2A3F5C 0%, #1A2941 55%, #12203A 100%);
+  }
+  .scene svg { width: 100%; height: 100%; display: block; }
+
+  /* ---------- Section heading ---------- */
+  .section-head { max-width: 62ch; margin-bottom: var(--space-4); }
+  .section-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.15rem); margin-top: 0.6rem; }
+  .section-head p { margin-top: 0.9rem; color: var(--text-on-paper-soft); }
+  .band-ink .section-head p { color: var(--text-on-ink-soft); }
+
+  /* ---------- Worry checklist ---------- */
+  .worry-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) { .worry-grid { grid-template-columns: 1fr 1fr; } }
+  .worry-item {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.1rem 1.2rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line-on-paper);
+    border-radius: var(--radius-card);
+  }
+  .worry-item svg { flex: none; margin-top: 0.2rem; }
+  .worry-item p { font-size: 0.98rem; }
+
+  /* ---------- Feature grid ---------- */
+  .feature-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--line-on-ink);
+    border: 1px solid var(--line-on-ink);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  @media (min-width: 720px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+  .feature-item { background: var(--ink-2); padding: var(--space-4); }
+  .feature-item .num { font-family: var(--serif); font-size: 0.85rem; color: var(--amber); letter-spacing: 0.1em; }
+  .feature-item h3 { font-size: 1.15rem; margin-top: 0.6rem; color: var(--text-on-ink); }
+  .feature-item p { margin-top: 0.7rem; color: var(--text-on-ink-soft); font-size: 0.95rem; }
+
+  /* ---------- Flow steps ---------- */
+  .flow-list { display: grid; gap: 1.25rem; }
+  .flow-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  .flow-step:last-child { border-bottom: 1px solid var(--line-on-paper); }
+  .flow-step .step-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--amber-deep);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    padding-top: 0.1rem;
+  }
+  .flow-step h3 { font-size: 1.1rem; }
+  .flow-step p { margin-top: 0.5rem; color: var(--text-on-paper-soft); font-size: 0.95rem; }
+  .flow-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--amber-deep);
+    border: 1px solid rgba(183, 111, 23, 0.35);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.7rem;
+  }
+
+  /* ---------- Advisor ---------- */
+  .advisor-card {
+    display: grid;
+    gap: var(--space-4);
+    background: var(--ink-2);
+    border: 1px solid var(--line-on-ink);
+    border-radius: 10px;
+    padding: var(--space-4);
+  }
+  @media (min-width: 800px) { .advisor-card { grid-template-columns: 220px 1fr; align-items: start; } }
+  .advisor-portrait {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line-on-ink);
+  }
+  .advisor-name { font-size: 1.3rem; color: var(--text-on-ink); }
+  .advisor-role { margin-top: 0.35rem; font-size: 0.88rem; color: var(--amber); }
+  .advisor-quote {
+    margin-top: 1.1rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text-on-ink);
+    line-height: 1.9;
+  }
+  .advisor-quote::before { content: "“"; color: var(--amber); }
+  .advisor-quote::after { content: "”"; color: var(--amber); }
+  .advisor-creds { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .advisor-creds li {
+    font-size: 0.78rem;
+    color: var(--text-on-ink-soft);
+    border: 1px solid var(--line-on-ink);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.8rem;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .voice-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 780px) { .voice-grid { grid-template-columns: repeat(3, 1fr); } }
+  .voice-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line-on-paper);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .voice-who { display: flex; align-items: center; gap: 0.7rem; }
+  .voice-avatar {
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    background: linear-gradient(155deg, var(--amber), var(--amber-deep));
+    flex: none;
+  }
+  .voice-who b { display: block; font-size: 0.95rem; }
+  .voice-who span { font-size: 0.8rem; color: var(--text-on-paper-soft); }
+  .voice-card p.quote { font-size: 0.95rem; color: var(--text-on-paper); flex: 1; }
+  .voice-tag {
+    align-self: flex-start;
+    font-size: 0.76rem;
+    color: var(--amber-deep);
+    background: rgba(242, 169, 59, 0.14);
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { display: grid; gap: 0.75rem; }
+  details.faq-item {
+    background: var(--paper-card);
+    border: 1px solid var(--line-on-paper);
+    border-radius: var(--radius-card);
+    padding: 0;
+  }
+  details.faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after {
+    content: "+";
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--amber-deep);
+    transition: transform 0.2s ease;
+    flex: none;
+  }
+  details.faq-item[open] summary::after { transform: rotate(45deg); }
+  details.faq-item .faq-a {
+    padding: 0 1.25rem 1.2rem;
+    color: var(--text-on-paper-soft);
+    font-size: 0.94rem;
+  }
+
+  /* ---------- Final CTA + form ---------- */
+  .cta-final {
+    background:
+      radial-gradient(ellipse 60% 60% at 15% 90%, rgba(242, 169, 59, 0.14), transparent 60%),
+      linear-gradient(175deg, #16233A, #0F1826);
+  }
+  .cta-grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 960px) { .cta-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .cta-final h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.4rem); color: var(--text-on-ink); }
+  .cta-final .section-head p { max-width: 40ch; }
+  .cta-note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-on-ink-soft); }
+
+  form.book {
+    background: var(--ink-2);
+    border: 1px solid var(--line-on-ink);
+    border-radius: 10px;
+    padding: var(--space-4);
+    display: grid;
+    gap: 1.1rem;
+  }
+  .field { display: grid; gap: 0.45rem; }
+  .field label { font-size: 0.82rem; color: var(--text-on-ink-soft); }
+  .field input, .field select {
+    background: rgba(243, 240, 232, 0.05);
+    border: 1px solid var(--line-on-ink);
+    border-radius: 5px;
+    padding: 0.75rem 0.9rem;
+    color: var(--text-on-ink);
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  .field input::placeholder { color: rgba(243, 240, 232, 0.35); }
+  .field input:focus, .field select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+  .field-row { display: grid; gap: 1.1rem; }
+  @media (min-width: 520px) { .field-row { grid-template-columns: 1fr 1fr; } }
+  form.book .btn { width: 100%; margin-top: 0.3rem; }
+  .form-note { font-size: 0.78rem; color: var(--text-on-ink-soft); text-align: center; }
+  .thanks {
+    display: none;
+    text-align: center;
+    padding: var(--space-4) 1rem;
+    color: var(--text-on-ink);
+  }
+  .thanks h3 { font-size: 1.3rem; }
+  .thanks p { margin-top: 0.7rem; color: var(--text-on-ink-soft); font-size: 0.92rem; }
+  form.book.sent .field-holder { display: none; }
+  form.book.sent .thanks { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    background: #0F1826;
+    color: var(--text-on-ink-soft);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line-on-ink);
+    margin-bottom: 1.2rem;
+  }
+  .footer-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer-nav a { text-decoration: none; }
+  .footer-nav a:hover { color: var(--text-on-ink); }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; }
+</style>
+
+<header class="site">
+  <div class="wrap site-nav">
+    <div class="logo">ヨリミチ<span>。</span></div>
+    <nav class="nav-links">
+      <a href="#service">サービス</a>
+      <a href="#flow">流れ</a>
+      <a href="#voice">相談者の声</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#contact">無料相談を予約</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="band hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">20代・会社員のための無料相談</p>
+        <h1>その残業帰り、<br>少しだけ自分の未来に<br>寄り道しませんか。</h1>
+        <p class="hero-sub">
+          「今の仕事のままでいいのかな」「副業、興味はあるけど何から始めれば…」。
+          ヨリミチは、そんなモヤモヤを言葉にする場所です。オンラインで45分、
+          キャリアと副業のことを、まとめて無料で相談できます。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">無料相談を予約する（45分・オンライン）</a>
+          <a class="btn btn-ghost-ink" href="#service">サービス内容を見る</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>1,840件</b><span>累計相談実績</span></div>
+          <div class="stat"><b>96%</b><span>相談後の満足度</span></div>
+          <div class="stat"><b>0円</b><span>相談料・入会金</span></div>
+          <div class="stat"><b>全国</b><span>オンライン対応</span></div>
+        </div>
+      </div>
+
+      <div class="scene" role="img" aria-label="夕暮れの街並みと、灯りのついたベンチのイラスト">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F2A93B" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#F2A93B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- skyline -->
+          <rect x="0" y="150" width="46" height="190" fill="#20304A"/>
+          <rect x="52" y="110" width="34" height="230" fill="#243756"/>
+          <rect x="92" y="175" width="52" height="165" fill="#1B2A41"/>
+          <rect x="330" y="130" width="40" height="210" fill="#243756"/>
+          <rect x="365" y="185" width="35" height="155" fill="#1B2A41"/>
+          <!-- lit windows -->
+          <g fill="#F2A93B" opacity="0.55">
+            <rect x="60" y="130" width="6" height="8"/>
+            <rect x="72" y="130" width="6" height="8"/>
+            <rect x="60" y="150" width="6" height="8"/>
+            <rect x="104" y="200" width="6" height="8"/>
+            <rect x="120" y="215" width="6" height="8"/>
+            <rect x="340" y="150" width="6" height="8"/>
+            <rect x="355" y="170" width="6" height="8"/>
+          </g>
+          <!-- ground -->
+          <rect x="0" y="300" width="400" height="40" fill="#182741"/>
+          <!-- lamp glow -->
+          <circle cx="210" cy="215" r="95" fill="url(#lampGlow)"/>
+          <!-- lamp post -->
+          <rect x="207" y="150" width="5" height="90" fill="#0F1826"/>
+          <circle cx="209.5" cy="146" r="11" fill="#F2A93B"/>
+          <path d="M198 150 h23 l-4 -10 h-15 z" fill="#0F1826"/>
+          <!-- bench -->
+          <rect x="150" y="272" width="120" height="6" fill="#0F1826"/>
+          <rect x="156" y="278" width="6" height="20" fill="#0F1826"/>
+          <rect x="258" y="278" width="6" height="20" fill="#0F1826"/>
+          <rect x="150" y="252" width="6" height="26" fill="#0F1826"/>
+          <rect x="264" y="252" width="6" height="26" fill="#0F1826"/>
+          <rect x="150" y="252" width="120" height="5" fill="#0F1826"/>
+          <!-- person silhouette, sitting -->
+          <g fill="#0F1826">
+            <circle cx="195" cy="238" r="10"/>
+            <path d="M182 250 q13 -9 26 0 l4 22 h-34 z"/>
+            <rect x="180" y="270" width="10" height="16" rx="2"/>
+            <rect x="198" y="270" width="10" height="16" rx="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 共感 / 悩み ============ -->
+  <section class="band band-paper" id="worry">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">よくある気持ち</p>
+        <h2>こんなことで、頭がいっぱいに<br class="hide-sm">なっていませんか？</h2>
+        <p>ひとりで抱えると堂々巡りになりがちな悩みも、話してみると意外と整理できます。</p>
+      </div>
+      <div class="worry-grid">
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>今の会社にこのままいていいのか、正直わからない</p>
+        </div>
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>副業に興味はあるけど、怪しい情報も多くて踏み出せない</p>
+        </div>
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>収入の柱をもう一本欲しいけど、何から始めればいいか不明</p>
+        </div>
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>周りに相談できる人がいない、もしくは相談しづらい</p>
+        </div>
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>転職すべきか、今の環境で頑張るべきか判断がつかない</p>
+        </div>
+        <div class="worry-item">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#C97E1B" stroke-width="1.4"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#C97E1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>平日は仕事で忙しく、じっくり考える時間が取れない</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 選ばれる理由 ============ -->
+  <section class="band band-ink-2" id="service">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">サービスの特徴</p>
+        <h2>ヨリミチが選ばれる、4つの理由</h2>
+        <p>「相談してよかった」で終われるように、仕組みからこだわっています。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <p class="num">01</p>
+          <h3>キャリアと副業、まとめて相談できる</h3>
+          <p>「転職」だけ、「副業」だけを扱う窓口ではありません。20代のうちに考えておきたい選択肢を、まとめて整理します。</p>
+        </div>
+        <div class="feature-item">
+          <p class="num">02</p>
+          <h3>押し売り・勧誘は一切なし</h3>
+          <p>相談後に高額講座や商品への勧誘を行うことはありません。話して終わり、で大丈夫です。</p>
+        </div>
+        <div class="feature-item">
+          <p class="num">03</p>
+          <h3>現役ビジネスパーソンが担当</h3>
+          <p>事業会社勤務・複業経験のあるアドバイザーが、実体験をもとに一緒に考えます。</p>
+        </div>
+        <div class="feature-item">
+          <p class="num">04</p>
+          <h3>完全オンライン・45分から</h3>
+          <p>移動時間はゼロ。仕事終わりの21時台や休日の朝など、自分の生活リズムに合わせて予約できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 流れ ============ -->
+  <section class="band band-paper" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">相談の流れ</p>
+        <h2>予約から相談まで、最短3日以内</h2>
+        <p>特別な準備は必要ありません。今の気持ちを、そのまま持ってきてください。</p>
+      </div>
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>予約フォームに入力（1分）</h3>
+            <p>希望日時と、今気になっていることを一言だけ教えてください。</p>
+            <span class="flow-tag">所要時間：約1分</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>日程調整のご連絡（当日〜翌営業日）</h3>
+            <p>担当アドバイザーから、ビデオ通話用のURLと当日の流れをお送りします。</p>
+            <span class="flow-tag">返信目安：24時間以内</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>オンラインで相談（45分）</h3>
+            <p>現状のヒアリングから、キャリア・副業の選択肢の整理、次の一歩の提案まで伴走します。</p>
+            <span class="flow-tag">形式：ビデオ通話・顔出し任意</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ アドバイザー ============ -->
+  <section class="band band-ink">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">お話を伺うのは</p>
+        <h2>灯りをともす人</h2>
+      </div>
+      <div class="advisor-card">
+        <div class="advisor-portrait">
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="220" fill="#2A3F5C"/>
+            <circle cx="110" cy="90" r="42" fill="#F2A93B" opacity="0.9"/>
+            <path d="M40 220 q70 -70 140 0 z" fill="#F2A93B" opacity="0.9"/>
+          </svg>
+        </div>
+        <div>
+          <p class="advisor-name">佐伯 美月（さえき みづき）</p>
+          <p class="advisor-role">キャリアアドバイザー ／ 元人材会社 法人営業 ／ 複業3年目</p>
+          <p class="advisor-quote">「正解を教える」相談ではなく、「あなたの前提」を一緒に疑う相談をしています。会社員をしながら複業を始めた経験があるからこそ、不安な気持ちも痛いほどわかります。まずは肩の力を抜いて、話しに来てください。</p>
+          <ul class="advisor-creds">
+            <li>国家資格キャリアコンサルタント</li>
+            <li>相談実績600名以上</li>
+            <li>得意領域：未経験からの転職</li>
+            <li>得意領域：会社員×複業の両立</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 相談者の声 ============ -->
+  <section class="band band-paper" id="voice">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">相談者の声</p>
+        <h2>相談した人たちの、その後</h2>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="voice-who">
+            <div class="voice-avatar"></div>
+            <div><b>Tさん</b><span>27歳・メーカー営業</span></div>
+          </div>
+          <p class="quote">「副業って怪しいものだと思ってました」と話したら、まずは安全な始め方から一つずつ教えてもらえました。今は本業に活かせる分野で、月3万円ほどの副業をゆるく続けています。</p>
+          <span class="voice-tag">副業デビュー</span>
+        </div>
+        <div class="voice-card">
+          <div class="voice-who">
+            <div class="voice-avatar"></div>
+            <div><b>Kさん</b><span>25歳・IT企業 事務職</span></div>
+          </div>
+          <p class="quote">転職すべきか、今の会社でスキルを伸ばすべきか、ずっと堂々巡りでした。話しながら自分の中の答えが見えてきて、結局は今の会社に残る決断をしました。</p>
+          <span class="voice-tag">モヤモヤ解消</span>
+        </div>
+        <div class="voice-card">
+          <div class="voice-who">
+            <div class="voice-avatar"></div>
+            <div><b>Rさん</b><span>29歳・広告代理店</span></div>
+          </div>
+          <p class="quote">相談したその日のうちに、次にやることが3つに絞れました。押し売りが一切なかったので、安心して本音で話せました。</p>
+          <span class="voice-tag">次の一歩が明確に</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="band band-ink-2" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">よくある質問</p>
+        <h2>相談前に、気になること</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>本当に無料ですか？あとから料金は発生しませんか？</summary>
+          <p class="faq-a">初回相談は完全無料です。相談後に有料サービスへの勧誘を行うこともありません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>副業も転職も、まだ何も決めていませんが相談できますか？</summary>
+          <p class="faq-a">もちろんです。相談者の8割以上が「まだ何も決まっていない」状態でお越しになります。むしろ、そこから一緒に整理するための相談です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>会社にバレたりしませんか？</summary>
+          <p class="faq-a">ご相談内容は厳重に管理し、第三者への共有は一切行いません。オンライン相談のため、周囲に知られる心配もありません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>どんな服装・場所で参加すればいいですか？</summary>
+          <p class="faq-a">服装・場所は自由です。カメラをオフにしての参加も可能ですので、ご自宅からリラックスしてご参加ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>相談後にしつこい連絡が来ませんか？</summary>
+          <p class="faq-a">相談後のご連絡は、ご希望された場合のみです。「連絡不要」とお伝えいただければ、それ以降のご連絡は一切いたしません。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 最終CTA / 予約フォーム ============ -->
+  <section class="band cta-final" id="contact">
+    <div class="wrap cta-grid">
+      <div class="section-head" style="margin-bottom:0;">
+        <p class="eyebrow">無料相談のご予約</p>
+        <h2>その気持ち、<br>5年後まで持ち越さないで。</h2>
+        <p>今日話したことが、今日の結論になるとは限りません。ただ、話す前より少しだけ視界がひらけるはずです。</p>
+        <p class="cta-note">送信後、担当より1営業日以内にご連絡します。しつこい勧誘は一切ありません。</p>
+      </div>
+
+      <form class="book" id="bookForm">
+        <div class="field-holder" style="display:contents;">
+          <div class="field">
+            <label for="name">お名前</label>
+            <input id="name" name="name" type="text" placeholder="山田 花子" required>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="topic">相談したいこと</label>
+              <select id="topic" name="topic">
+                <option>転職について</option>
+                <option>副業について</option>
+                <option>両方、漠然と</option>
+                <option>まだ言葉にできない</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="time">ご希望の時間帯</label>
+              <select id="time" name="time">
+                <option>平日夜（19-22時）</option>
+                <option>土日午前</option>
+                <option>土日午後</option>
+                <option>相談して決めたい</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">この内容で無料相談を予約する</button>
+          <p class="form-note">※ これはデザイン検討用のモックアップです。実際の送信は行われません。</p>
+        </div>
+        <div class="thanks">
+          <h3>ご予約ありがとうございます。</h3>
+          <p>1営業日以内に、担当アドバイザーよりメールでご連絡します。<br>それまで、少しだけ気持ちを軽くしてお待ちください。</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">ヨリミチ<span>。</span></div>
+        <p style="margin-top:0.6rem; font-size:0.85rem; max-width:32ch;">帰り道に、少しだけキャリアの話を。20代のための無料キャリア・副業相談。</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#service">サービス</a>
+        <a href="#flow">流れ</a>
+        <a href="#voice">相談者の声</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact">無料相談を予約</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Yorimichi Career（デザインコンセプト・モックアップ）</span>
+      <span>運営：ヨリミチキャリア株式会社（架空）</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.classList.add('sent');
+    this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
