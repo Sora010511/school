@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンパス制作室｜店舗・個人事業のためのホームページ制作</title>
+<meta name="description" content="実店舗・個人事業主のためのホームページ／LP制作。写真も文章もこちらで用意するので、忙しくても任せられます。LP15万円〜、サイト制作40万円〜。まずは無料のサイト診断から。">
+
+<!-- OGP -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="コンパス制作室｜店舗・個人事業のためのホームページ制作">
+<meta property="og:description" content="写真も、文章も、構成も。こちらで用意します。小さなお店と個人事業のためのホームページ制作。">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/ogp.png">
+<meta property="og:site_name" content="コンパス制作室">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "コンパス制作室",
+  "description": "実店舗・個人事業主向けのホームページ制作／LP制作",
+  "url": "https://example.com/",
+  "areaServed": "JP",
+  "serviceType": "ウェブサイト制作",
+  "priceRange": "¥¥"
+}
+</script>
+
+<style>
+  :root {
+    --ink: #12181C;
+    --ink-soft: #1C262C;
+    --paper: #FAF8F4;
+    --paper-2: #F1EDE5;
+    --card: #FFFFFF;
+    --teal: #0E7C6B;
+    --teal-deep: #0A5C4F;
+    --teal-light: #E4F1EE;
+    --sand: #C9A227;
+    --text: #12181C;
+    --text-soft: rgba(18, 24, 28, 0.68);
+    --text-faint: rgba(18, 24, 28, 0.64);
+    --on-ink: #F7F5F0;
+    --on-ink-soft: rgba(247, 245, 240, 0.68);
+    --line: rgba(18, 24, 28, 0.12);
+    --line-on-ink: rgba(247, 245, 240, 0.16);
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 12px 32px -18px rgba(18, 24, 28, 0.32);
+    --shadow-lg: 0 28px 60px -32px rgba(18, 24, 28, 0.42);
+    --bar-h: 76px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    padding-bottom: var(--bar-h);
+  }
+  @media (min-width: 860px) { body { padding-bottom: 0; } }
+
+  h1, h2, h3, h4 { margin: 0; line-height: 1.5; font-weight: 700; text-wrap: balance; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; }
+
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+
+  .section { padding-block: 4rem; }
+  @media (min-width: 768px) { .section { padding-block: 6.5rem; } }
+
+  .band-ink { background: var(--ink); color: var(--on-ink); }
+  .band-alt { background: var(--paper-2); }
+
+  /* ---------- 見出し ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6em;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em;
+    color: var(--teal); margin-bottom: 1rem;
+  }
+  .band-ink .eyebrow { color: #6FD3BF; }
+  .eyebrow::before { content: ""; width: 1.6em; height: 2px; background: currentColor; }
+
+  .h2 { font-size: clamp(1.5rem, 5.2vw, 2.25rem); letter-spacing: 0.01em; }
+  .lead { margin-top: 1.25rem; color: var(--text-soft); font-size: 1rem; }
+  .band-ink .lead { color: var(--on-ink-soft); }
+
+  /* ---------- ボタン ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+    padding: 1.05rem 1.9rem; border-radius: 999px;
+    background: var(--teal); color: #fff; font-weight: 700; font-size: 1.0625rem;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 10px 26px -12px rgba(14, 124, 107, 0.7);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+  }
+  .btn:hover { background: var(--teal-deep); transform: translateY(-2px); box-shadow: 0 16px 32px -14px rgba(14, 124, 107, 0.8); }
+  .btn:active { transform: translateY(0); }
+  .btn--full { width: 100%; }
+  @media (min-width: 560px) { .btn--full { width: auto; } }
+  .btn--lg { padding: 1.2rem 2.4rem; font-size: 1.125rem; }
+  .btn--ghost {
+    background: transparent; color: var(--on-ink);
+    border: 1px solid var(--line-on-ink); box-shadow: none;
+  }
+  .btn--ghost:hover { background: rgba(247, 245, 240, 0.08); }
+  .btn-note { margin-top: 0.85rem; font-size: 0.8125rem; color: var(--text-faint); line-height: 1.7; }
+  .band-ink .btn-note { color: var(--on-ink-soft); }
+
+  /* ---------- ヘッダー ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 248, 244, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; }
+  .logo { font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+  .logo b { color: var(--teal); }
+  .nav-links { display: none; gap: 1.75rem; font-size: 0.875rem; }
+  @media (min-width: 960px) { .nav-links { display: flex; } }
+  .nav-links a { text-decoration: none; color: var(--text-soft); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { display: none; }
+  @media (min-width: 860px) { .nav-cta { display: inline-flex; padding: 0.7rem 1.4rem; font-size: 0.9375rem; } }
+
+  /* ---------- ヒーロー ---------- */
+  .hero { position: relative; overflow: hidden; padding-block: 3.5rem 4rem; }
+  @media (min-width: 768px) { .hero { padding-block: 6rem 6.5rem; } }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(900px 420px at 78% -8%, rgba(14, 124, 107, 0.13), transparent 62%),
+      radial-gradient(700px 380px at 8% 108%, rgba(201, 162, 39, 0.11), transparent 62%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px;
+    background: var(--teal-light); color: var(--teal-deep);
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .hero h1 {
+    margin-top: 1.5rem;
+    font-size: clamp(1.75rem, 7vw, 3.25rem);
+    line-height: 1.42; letter-spacing: 0.005em;
+  }
+  .hero h1 .quiet { color: var(--text-soft); font-size: 0.72em; display: block; margin-bottom: 0.5rem; line-height: 1.7; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .nb { display: inline-block; }
+  .hero-sub { margin-top: 1.75rem; max-width: 40rem; color: var(--text-soft); }
+  .hero-actions { margin-top: 2.25rem; }
+
+  .badges {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+    margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line);
+    max-width: 34rem;
+  }
+  .badge { text-align: center; }
+  .badge dt { font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .badge dd { margin: 0.3rem 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+  .badge dd b { color: var(--teal); font-size: 1.5rem; }
+
+  /* ---------- 悩み ---------- */
+  .worry-list { margin-top: 2.5rem; display: grid; gap: 0.75rem; }
+  .worry-list li {
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.25rem; box-shadow: var(--shadow);
+  }
+  .worry-list .check {
+    flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.28rem;
+    border-radius: 6px; background: var(--teal-light); color: var(--teal-deep);
+    display: grid; place-items: center; font-size: 0.8125rem; font-weight: 700;
+  }
+  .worry-list strong { color: var(--teal-deep); }
+  .worry-close {
+    margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--radius-lg);
+    background: var(--ink); color: var(--on-ink); font-size: 1.0625rem; line-height: 1.9;
+  }
+  .worry-close b { color: #6FD3BF; }
+
+  /* ---------- 提供価値 ---------- */
+  .value-grid { margin-top: 3rem; display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .value-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  .value-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem; box-shadow: var(--shadow); position: relative;
+  }
+  .value-card .num {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; color: var(--teal);
+  }
+  .value-card h3 { margin-top: 0.9rem; font-size: 1.1875rem; }
+  .value-card p { margin-top: 0.9rem; color: var(--text-soft); font-size: 0.9375rem; }
+
+  /* ---------- 制作事例 ---------- */
+  .notice {
+    margin-top: 2.5rem; padding: 1.75rem;
+    border: 1px solid var(--line-on-ink); border-left: 3px solid #6FD3BF;
+    border-radius: var(--radius); background: rgba(247, 245, 240, 0.05);
+  }
+  .notice p + p { margin-top: 0.75rem; }
+  .notice strong { color: #6FD3BF; }
+
+  .cases { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .cases { grid-template-columns: repeat(3, 1fr); } }
+  .case {
+    border: 1px solid var(--line-on-ink); border-radius: var(--radius-lg);
+    padding: 1.75rem; background: rgba(247, 245, 240, 0.04);
+  }
+  .case-industry {
+    font-size: 0.8125rem; font-weight: 700; color: #6FD3BF;
+    padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line-on-ink);
+  }
+  .case dl { margin: 0; display: grid; gap: 1rem; }
+  .case dt {
+    font-size: 0.6875rem; letter-spacing: 0.14em; font-weight: 700;
+    color: var(--on-ink-soft); margin-bottom: 0.3rem;
+  }
+  .case dd { margin: 0; font-size: 0.9375rem; line-height: 1.8; }
+  .case .result { color: #6FD3BF; font-weight: 700; }
+
+  /* ---------- 選ばれる理由 ---------- */
+  .reasons { margin-top: 3rem; display: grid; gap: 2rem; }
+  @media (min-width: 860px) { .reasons { gap: 2.5rem; } }
+  .reason { display: grid; gap: 1rem; }
+  @media (min-width: 768px) { .reason { grid-template-columns: 5rem 1fr; gap: 2rem; align-items: start; } }
+  .reason .idx {
+    font-size: 2.5rem; font-weight: 700; color: var(--teal); line-height: 1;
+    opacity: 0.35; letter-spacing: -0.02em;
+  }
+  .reason h3 { font-size: 1.25rem; }
+  .reason p { margin-top: 0.85rem; color: var(--text-soft); font-size: 0.9375rem; }
+
+  /* ---------- 料金 ---------- */
+  .plans { margin-top: 3rem; display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+  .plan {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .plan--featured { border-color: var(--teal); box-shadow: var(--shadow-lg); position: relative; }
+  .plan-flag {
+    position: absolute; top: -0.75rem; left: 1.75rem;
+    background: var(--teal); color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 0.3rem 0.9rem; border-radius: 999px;
+  }
+  .plan h3 { font-size: 1.125rem; }
+  .plan .price { margin-top: 0.75rem; font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .plan .price small { font-size: 0.9375rem; font-weight: 700; color: var(--text-soft); }
+  .plan .term { margin-top: 0.4rem; font-size: 0.875rem; color: var(--text-faint); }
+  .plan-block { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .plan-block h4 { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-faint); }
+  .plan-block ul { margin-top: 0.8rem; display: grid; gap: 0.5rem; font-size: 0.9375rem; }
+  .plan-block li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .plan-block li::before { content: "✓"; color: var(--teal); font-weight: 700; flex: none; }
+  .plan-block--out li { color: var(--text-faint); }
+  .plan-block--out li::before { content: "−"; color: var(--text-faint); }
+  .plan-for {
+    margin-top: auto; padding-top: 1.5rem;
+    font-size: 0.875rem; color: var(--text-soft);
+  }
+  .plan-for span { color: var(--teal-deep); font-weight: 700; }
+  .price-notes { margin-top: 2rem; display: grid; gap: 0.4rem; font-size: 0.8125rem; color: var(--text-faint); }
+
+  /* ---------- 制作の流れ ---------- */
+  .flow { margin-top: 3rem; display: grid; gap: 0; position: relative; }
+  .step { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.25rem; padding-bottom: 2.25rem; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: ""; position: absolute; left: 1.3125rem; top: 2.75rem; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .step:last-child::before { display: none; }
+  .step .dot {
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--teal); color: #fff; display: grid; place-items: center;
+    font-weight: 700; font-size: 1rem; position: relative; z-index: 1; flex: none;
+  }
+  .step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
+  .step h3 { font-size: 1.0625rem; }
+  .step .term {
+    font-size: 0.75rem; font-weight: 700; color: var(--teal-deep);
+    background: var(--teal-light); padding: 0.2rem 0.7rem; border-radius: 999px;
+  }
+  .step p { margin-top: 0.6rem; color: var(--text-soft); font-size: 0.9375rem; }
+  .flow-close {
+    margin-top: 2.5rem; padding: 1.5rem 1.75rem;
+    background: var(--teal-light); border-radius: var(--radius-lg);
+    font-size: 1rem; color: var(--teal-deep); font-weight: 700; line-height: 1.9;
+  }
+
+  /* ---------- お客様の声 ---------- */
+  .voices { margin-top: 3rem; display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .voices { grid-template-columns: repeat(3, 1fr); } }
+  .voice {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem; box-shadow: var(--shadow);
+  }
+  .voice .mark { font-size: 2rem; line-height: 1; color: var(--teal); opacity: 0.4; font-weight: 700; }
+  .voice p { margin-top: 0.75rem; font-size: 0.9375rem; }
+  .voice cite { display: block; margin-top: 1.25rem; font-style: normal; font-size: 0.8125rem; color: var(--text-faint); }
+
+  /* ---------- プロフィール ---------- */
+  .profile { display: grid; gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 860px) { .profile { grid-template-columns: 18rem 1fr; gap: 3.5rem; align-items: start; } }
+  .profile-photo {
+    aspect-ratio: 1; border-radius: var(--radius-lg); overflow: hidden;
+    background: linear-gradient(150deg, var(--teal-light), var(--paper-2));
+    display: grid; place-items: center; text-align: center;
+    color: var(--text-faint); font-size: 0.8125rem; padding: 1.5rem;
+    border: 1px dashed var(--line); max-width: 18rem;
+  }
+  .profile-name { font-size: 1.25rem; }
+  .profile-name span { display: block; font-size: 0.8125rem; color: var(--text-faint); font-weight: 400; margin-top: 0.3rem; }
+  .profile-body { display: grid; gap: 1.25rem; margin-top: 1.5rem; color: var(--text-soft); font-size: 0.9375rem; }
+  .profile-body p.pull { color: var(--text); font-size: 1.0625rem; font-weight: 700; line-height: 1.85; }
+  .profile-link {
+    display: inline-flex; align-items: center; gap: 0.5em; margin-top: 1.75rem;
+    font-weight: 700; color: var(--teal-deep); text-decoration: none;
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 0.2rem;
+    transition: border-color 0.2s;
+  }
+  .profile-link:hover { border-color: var(--teal); }
+
+  /* ---------- FAQ ---------- */
+  .faq { margin-top: 2.5rem; display: grid; gap: 0.75rem; }
+  .faq details {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 1.25rem 3.25rem 1.25rem 1.25rem;
+    font-weight: 700; font-size: 0.9375rem; position: relative; line-height: 1.75;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; position: absolute; right: 1.4rem; top: 1.65rem;
+    width: 0.6rem; height: 0.6rem;
+    border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal);
+    transform: rotate(45deg); transition: transform 0.25s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); top: 1.85rem; }
+  .faq .answer {
+    padding: 0 1.25rem 1.4rem; color: var(--text-soft); font-size: 0.9375rem;
+    border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 0;
+  }
+
+  /* ---------- 最終CTA ---------- */
+  .final { text-align: center; }
+  .final h2 { font-size: clamp(1.5rem, 5.6vw, 2.5rem); }
+  .final-body {
+    margin: 2rem auto 0; max-width: 38rem; text-align: left;
+    display: grid; gap: 1.1rem; color: var(--on-ink-soft); font-size: 0.9375rem;
+  }
+  .final-body strong { color: var(--on-ink); font-size: 1.0625rem; }
+  .final-actions { margin-top: 2.5rem; }
+
+  /* ---------- フッター ---------- */
+  footer.site { background: var(--ink); color: var(--on-ink-soft); padding-block: 3rem; border-top: 1px solid var(--line-on-ink); font-size: 0.875rem; }
+  .foot-grid { display: grid; gap: 2rem; }
+  @media (min-width: 768px) { .foot-grid { grid-template-columns: 1fr auto; align-items: start; } }
+  .foot-brand { font-size: 1.0625rem; font-weight: 700; color: var(--on-ink); }
+  .foot-info { margin-top: 0.9rem; display: grid; gap: 0.3rem; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .foot-links a { text-decoration: none; transition: color 0.2s; }
+  .foot-links a:hover { color: var(--on-ink); }
+  .foot-bottom {
+    margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-on-ink);
+    display: grid; gap: 0.75rem; font-size: 0.8125rem; color: rgba(247, 245, 240, 0.5);
+  }
+
+  /* ---------- モバイル追従CTA ---------- */
+  .mobile-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: rgba(250, 248, 244, 0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    transform: translateY(110%); transition: transform 0.3s ease;
+  }
+  .mobile-cta.show { transform: translateY(0); }
+  .mobile-cta .btn { width: 100%; padding-block: 0.95rem; }
+  @media (min-width: 860px) { .mobile-cta { display: none; } }
+
+  /* ---------- フェードイン ---------- */
+  .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade.in { opacity: 1; transform: none; }
+
+  /* ---------- モックであることを示すリボン ---------- */
+  .mock-flag {
+    position: fixed; top: 0; right: 0; z-index: 70;
+    background: var(--sand); color: #12181C; font-weight: 700; font-size: 0.6875rem;
+    padding: 0.3rem 0.9rem; border-radius: 0 0 0 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .fade { opacity: 1; transform: none; }
+    .mobile-cta { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-flag" aria-hidden="true">SAMPLE</div>
+
+<header class="site">
+  <div class="wrap site-nav">
+    <a class="logo" href="#top">コンパス制作室<b>.</b></a>
+    <nav class="nav-links" aria-label="ページ内メニュー">
+      <a href="#value">できること</a>
+      <a href="#works">制作事例</a>
+      <a href="#price">料金</a>
+      <a href="#flow">流れ</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn nav-cta" href="#line" data-cta="header">無料相談</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 01. ファーストビュー -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-tag">店舗・個人事業のためのホームページ制作</span>
+      <h1>
+        <span class="quiet">「ホームページ、作りたいけど<br>何から話せばいいか分からない」</span>
+        <span class="nb">その状態から</span><span class="nb"><em>始めて大丈夫</em>です。</span>
+      </h1>
+      <p class="hero-sub">
+        飲食店、美容室、教室、サロン、士業。<br>
+        小さなお店と個人事業の方に向けて、集客につながるホームページとLPを作っています。専門用語は使いません。打ち合わせはオンラインで完結します。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--lg btn--full" href="#line" data-cta="hero">無料でサイト診断を受けてみる</a>
+        <p class="btn-note">LINEで届きます／営業のご連絡はしません</p>
+      </div>
+      <dl class="badges">
+        <div class="badge">
+          <dt>制作実績</dt>
+          <dd><b>32</b>件</dd>
+        </div>
+        <div class="badge">
+          <dt>打ち合わせ</dt>
+          <dd>オンライン<br>完結</dd>
+        </div>
+        <div class="badge">
+          <dt>原稿・写真</dt>
+          <dd>手配<br>込み</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02. 共感（お悩み） -->
+  <section class="section band-alt" id="worry">
+    <div class="wrap">
+      <span class="eyebrow">こんな状態になっていませんか？</span>
+      <h2 class="h2">ひとつでも当てはまるなら、<br>まず話を聞かせてください</h2>
+      <ul class="worry-list fade">
+        <li><span class="check" aria-hidden="true">✓</span><span>ホームページがなく、InstagramやThreadsのプロフィールが窓口になっている</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>何年も前に作ったサイトが、スマホで見ると崩れたまま放置されている</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>予約や問い合わせが電話だけで、営業時間外の機会を逃している</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>求人を出しても「どんなお店か分からない」と応募が集まらない</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>作りたい気持ちはあるけれど、<strong>何をどう伝えればいいか分からなくて止まっている</strong></span></li>
+      </ul>
+      <p class="worry-close fade">
+        何が必要で、<b>何が要らないか</b>を整理するところからお手伝いします。<br>
+        「まだ何も決まっていない」という状態でのご相談が、いちばん多いです。
+      </p>
+    </div>
+  </section>
+
+  <!-- 03. 提供価値 -->
+  <section class="section" id="value">
+    <div class="wrap">
+      <span class="eyebrow">SERVICE</span>
+      <h2 class="h2">コンパス制作室ができること</h2>
+      <div class="value-grid">
+        <div class="value-card fade">
+          <span class="num">01</span>
+          <h3>「丸ごとお任せ」ができます</h3>
+          <p>原稿を書くのも、写真を選ぶのも、構成を考えるのも、こちらの仕事です。お客さまにお願いするのは、ヒアリングでお話しいただくことだけです。</p>
+        </div>
+        <div class="value-card fade">
+          <span class="num">02</span>
+          <h3>集客の導線から設計します</h3>
+          <p>きれいなだけのサイトは作りません。予約・問い合わせ・来店のどこにつなげたいかを最初に決めて、そこから逆算して作ります。</p>
+        </div>
+        <div class="value-card fade">
+          <span class="num">03</span>
+          <h3>公開したあとも相談できます</h3>
+          <p>作って納品して終わり、にはしません。更新の代行も、数字を見ながらの改善提案も、必要な分だけお引き受けします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 制作事例（匿名） -->
+  <section class="section band-ink" id="works">
+    <div class="wrap">
+      <span class="eyebrow">WORKS</span>
+      <h2 class="h2">これまでの制作事例</h2>
+
+      <div class="notice fade">
+        <p><strong>守秘義務のため、このページでは具体的なサイト名や画面をご紹介できません。</strong></p>
+        <p>どんな課題をどう解決したか、業種と内容だけご紹介します。実際の制作物は、LINEでご登録いただいた方に個別にお見せしています。</p>
+      </div>
+
+      <div class="cases">
+        <article class="case fade">
+          <p class="case-industry">美容室（スタッフ3名・地方都市）</p>
+          <dl>
+            <div>
+              <dt>課題</dt>
+              <dd>予約が電話のみで、営業時間外の問い合わせを取りこぼしていた</dd>
+            </div>
+            <div>
+              <dt>やったこと</dt>
+              <dd>予約導線をトップに集約。スマホでの操作を前提に導線を再設計</dd>
+            </div>
+            <div>
+              <dt>変化</dt>
+              <dd class="result">Web経由の予約が月8件増加</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="case fade">
+          <p class="case-industry">個人経営の飲食店（居酒屋）</p>
+          <dl>
+            <div>
+              <dt>課題</dt>
+              <dd>グルメサイト経由の集客に依存し、送客手数料の負担が大きかった</dd>
+            </div>
+            <div>
+              <dt>やったこと</dt>
+              <dd>自社サイトから直接予約できる導線を用意し、店の世界観を伝える構成に</dd>
+            </div>
+            <div>
+              <dt>変化</dt>
+              <dd class="result">直接予約の比率が65%に</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="case fade">
+          <p class="case-industry">個人事業・コーチング</p>
+          <dl>
+            <div>
+              <dt>課題</dt>
+              <dd>SNSだけではサービス内容と価格を伝えきれていなかった</dd>
+            </div>
+            <div>
+              <dt>やったこと</dt>
+              <dd>申込みまで1ページで完結するLPを制作。料金を明示する構成に</dd>
+            </div>
+            <div>
+              <dt>変化</dt>
+              <dd class="result">問い合わせの質が上がり、商談化率が改善</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <div style="margin-top:2.5rem">
+        <a class="btn btn--ghost btn--full" href="#line" data-cta="works">LINEで制作実績を見てみる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. 選ばれる理由 -->
+  <section class="section" id="reason">
+    <div class="wrap">
+      <span class="eyebrow">POLICY</span>
+      <h2 class="h2">コンパス制作室が大事にしていること</h2>
+      <div class="reasons">
+        <div class="reason fade">
+          <div class="idx">01</div>
+          <div>
+            <h3>専門用語を使いません</h3>
+            <p>CMS、レスポンシブ、SEO。こうした言葉を並べて説明することはしません。「スマホで見たときにどう見えるか」「検索で見つけてもらうために何をするか」という言葉でお話しします。</p>
+          </div>
+        </div>
+        <div class="reason fade">
+          <div class="idx">02</div>
+          <div>
+            <h3>お店の事情を前提に考えます</h3>
+            <p>毎日お店に立っている方に、更新作業の時間はありません。「更新できる仕組み」より「更新しなくても成立する作り」を優先することもあります。どちらが合っているかは、お話を聞いてから決めます。</p>
+          </div>
+        </div>
+        <div class="reason fade">
+          <div class="idx">03</div>
+          <div>
+            <h3>できないことは、できないと言います</h3>
+            <p>ご予算や時期によっては、今は作らないほうがいい場合もあります。ECサイトや予約システムの開発など、専門外のご相談はその旨をお伝えします。無理にお引き受けして中途半端になるほうが、お互いにとって損だと考えています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 料金プラン -->
+  <section class="section band-alt" id="price">
+    <div class="wrap">
+      <span class="eyebrow">PRICE</span>
+      <h2 class="h2">料金の目安</h2>
+      <p class="lead">内容によって前後しますが、目安をお伝えします。正確なお見積りは、お話を伺ったうえで無料でお出しします。</p>
+
+      <div class="plans">
+        <div class="plan fade">
+          <h3>ライトプラン</h3>
+          <p class="price">15<small>万円〜</small></p>
+          <p class="term">LP制作／納期の目安 3週間</p>
+          <div class="plan-block">
+            <h4>含まれるもの</h4>
+            <ul>
+              <li>構成・原稿の作成</li>
+              <li>デザイン・コーディング</li>
+              <li>スマートフォン対応</li>
+              <li>公開作業</li>
+              <li>公開後1ヶ月の修正対応</li>
+            </ul>
+          </div>
+          <div class="plan-block plan-block--out">
+            <h4>含まれないもの</h4>
+            <ul>
+              <li>写真撮影（手配は可能・実費別途）</li>
+              <li>ドメイン・サーバー費用</li>
+            </ul>
+          </div>
+          <p class="plan-for"><span>こんな方に</span><br>単発のサービスや講座を売りたい／まず1ページから試したい</p>
+        </div>
+
+        <div class="plan plan--featured fade">
+          <span class="plan-flag">よく選ばれています</span>
+          <h3>スタンダードプラン</h3>
+          <p class="price">40<small>万円〜</small></p>
+          <p class="term">5〜8ページのサイト制作／納期の目安 6〜8週間</p>
+          <div class="plan-block">
+            <h4>含まれるもの</h4>
+            <ul>
+              <li>ライトプランの内容すべて</li>
+              <li>サイト全体の構成設計</li>
+              <li>お問い合わせフォーム</li>
+              <li>Googleマップ・SNS連携</li>
+              <li>公開後3ヶ月の修正対応</li>
+            </ul>
+          </div>
+          <div class="plan-block plan-block--out">
+            <h4>含まれないもの</h4>
+            <ul>
+              <li>写真撮影（手配は可能・実費別途）</li>
+              <li>ドメイン・サーバー費用</li>
+            </ul>
+          </div>
+          <p class="plan-for"><span>こんな方に</span><br>お店の顔になるサイトが欲しい／求人にも使いたい</p>
+        </div>
+
+        <div class="plan fade">
+          <h3>継続サポート</h3>
+          <p class="price">月1.5<small>万円〜</small></p>
+          <p class="term">公開後の運用サポート／単月から利用可</p>
+          <div class="plan-block">
+            <h4>含まれるもの</h4>
+            <ul>
+              <li>内容の更新代行（月2回まで）</li>
+              <li>アクセス状況のレポート</li>
+              <li>改善のご提案</li>
+              <li>ドメイン・サーバーの管理</li>
+            </ul>
+          </div>
+          <p class="plan-for"><span>こんな方に</span><br>作ったあとの運用に手が回らない／数字を見ながら改善したい</p>
+        </div>
+      </div>
+
+      <div class="price-notes">
+        <p>※ 表示価格は税別です。</p>
+        <p>※ ドメイン・サーバー費用（年間1〜2万円程度）は実費でご負担いただきます。</p>
+        <p>※ 分割でのお支払いもご相談いただけます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. 制作の流れ -->
+  <section class="section" id="flow">
+    <div class="wrap">
+      <span class="eyebrow">FLOW</span>
+      <h2 class="h2">ご相談から公開までの流れ</h2>
+      <div class="flow">
+        <div class="step fade">
+          <div class="dot">1</div>
+          <div>
+            <div class="step-head"><h3>LINEでご相談</h3><span class="term">即日〜</span></div>
+            <p>現状とご希望を教えてください。この時点では何も決まっていなくて大丈夫です。</p>
+          </div>
+        </div>
+        <div class="step fade">
+          <div class="dot">2</div>
+          <div>
+            <div class="step-head"><h3>オンラインで打ち合わせ</h3><span class="term">1週間以内</span></div>
+            <p>60分ほど。お店のことを伺います。ここでお見積りをお出しします。</p>
+          </div>
+        </div>
+        <div class="step fade">
+          <div class="dot">3</div>
+          <div>
+            <div class="step-head"><h3>構成のご提案</h3><span class="term">1〜2週間</span></div>
+            <p>どんなページを作るか、何を載せるかをまとめてお見せします。</p>
+          </div>
+        </div>
+        <div class="step fade">
+          <div class="dot">4</div>
+          <div>
+            <div class="step-head"><h3>制作</h3><span class="term">2〜6週間</span></div>
+            <p>デザインと中身を作ります。途中で確認いただきながら進めます。</p>
+          </div>
+        </div>
+        <div class="step fade">
+          <div class="dot">5</div>
+          <div>
+            <div class="step-head"><h3>公開</h3><span class="term">1週間</span></div>
+            <p>公開作業まで行います。使い方もご説明します。</p>
+          </div>
+        </div>
+      </div>
+      <p class="flow-close fade">
+        ステップ2まではすべて無料です。<br>
+        お見積りをご覧いただいたうえで、お断りいただいて構いません。
+      </p>
+    </div>
+  </section>
+
+  <!-- 08. お客様の声 -->
+  <section class="section band-alt" id="voice">
+    <div class="wrap">
+      <span class="eyebrow">VOICE</span>
+      <h2 class="h2">ご依頼いただいた方から</h2>
+      <div class="voices">
+        <blockquote class="voice fade">
+          <p class="mark" aria-hidden="true">&ldquo;</p>
+          <p>何をどう相談していいか分からない状態から始めましたが、聞かれるままに話しているうちに形になっていきました。</p>
+          <cite>― 美容室オーナー・40代</cite>
+        </blockquote>
+        <blockquote class="voice fade">
+          <p class="mark" aria-hidden="true">&ldquo;</p>
+          <p>文章を書くのが本当に苦手で。全部お任せできたのが助かりました。</p>
+          <cite>― 飲食店オーナー・30代</cite>
+        </blockquote>
+        <blockquote class="voice fade">
+          <p class="mark" aria-hidden="true">&ldquo;</p>
+          <p>公開して終わりじゃなく、その後も相談できるのが心強いです。</p>
+          <cite>― 個人事業・コーチ</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. 運営者プロフィール -->
+  <section class="section" id="profile">
+    <div class="wrap">
+      <span class="eyebrow">ABOUT</span>
+      <h2 class="h2">作っている人について</h2>
+      <div class="profile">
+        <div class="profile-photo fade">顔写真を<br>ここに入れる</div>
+        <div class="fade">
+          <h3 class="profile-name">佐々木 直人<span>コンパス制作室</span></h3>
+          <div class="profile-body">
+            <p>Web制作会社でコーポレートサイトの制作に6年携わったのち独立。店舗や個人事業の方から「何から話せばいいか分からない」という声を何度も聞いたことがきっかけで、ヒアリングから丸ごと伴走するスタイルで仕事をしています。</p>
+            <p class="pull">ホームページを作る仕事をしていて一番よく聞くのが、「何を伝えたらいいのか自分でも分かっていない」という言葉です。</p>
+            <p>だから私の仕事は、デザインを作ることよりも前に、お店の良さを一緒に言葉にすることだと思っています。そこさえ決まれば、あとは形にするだけです。</p>
+            <p>普段はThreadsで、Web制作や小さなお店の集客について発信しています。どんな人間か知っていただいたうえでご相談いただけたら嬉しいです。</p>
+          </div>
+          <a class="profile-link" href="#threads" target="_blank" rel="noopener">Threadsを見てみる →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. よくある質問 -->
+  <section class="section band-alt" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>Webのことが本当に分かりません。それでも依頼できますか。</summary>
+          <div class="answer">まったく問題ありません。むしろ、そういう方からのご依頼がほとんどです。専門用語を使わずにご説明しますし、決めることもこちらから順番にお聞きしていきます。</div>
+        </details>
+        <details>
+          <summary>写真や文章は自分で用意する必要がありますか。</summary>
+          <div class="answer">いいえ、こちらで用意します。文章はヒアリングをもとに作成しますし、写真も既存のものを活用するか、撮影の手配をいたします。</div>
+        </details>
+        <details>
+          <summary>制作費のほかにかかる費用はありますか。</summary>
+          <div class="answer">ドメイン代とサーバー代が年間1〜2万円ほどかかります。これは実費です。それ以外に後から追加費用をいただくことはありません。</div>
+        </details>
+        <details>
+          <summary>遠方ですが対応できますか。</summary>
+          <div class="answer">できます。打ち合わせはすべてオンラインで完結します。これまでも全国のお客さまとお仕事しています。</div>
+        </details>
+        <details>
+          <summary>公開したあと、自分で更新できますか。</summary>
+          <div class="answer">ご希望があれば、更新できる仕組みでお作りします。ただ「更新する時間がない」という方も多いので、その場合は更新代行もお受けしています。</div>
+        </details>
+        <details>
+          <summary>修正は何回まで対応してもらえますか。</summary>
+          <div class="answer">制作中の修正に回数制限は設けていません。納得いただけるまでご相談ください。公開後もプランに応じて1〜3ヶ月間は無料で対応します。</div>
+        </details>
+        <details>
+          <summary>ネットショップやシステムの開発もお願いできますか。</summary>
+          <div class="answer">申し訳ありませんが、ECサイトの構築やシステム開発は専門外のためお受けしていません。ご相談いただければ、対応できる方をご紹介できる場合があります。</div>
+        </details>
+        <details>
+          <summary>相談だけしてみたいのですが、営業されませんか。</summary>
+          <div class="answer">しません。お見積りをお出ししたあと、こちらから催促のご連絡をすることはありません。「今は時期じゃない」という結論でもまったく構いません。</div>
+        </details>
+        <details>
+          <summary>実績を見せてもらえますか。</summary>
+          <div class="answer">守秘義務の関係でこのページには掲載していませんが、LINEでご登録いただければ個別にお見せしています。お気軽にどうぞ。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 最終CTA -->
+  <section class="section band-ink final" id="cta">
+    <div class="wrap">
+      <span class="eyebrow">CONTACT</span>
+      <h2>まずは、いまのサイトを<br>見せてください</h2>
+      <div class="final-body">
+        <p><strong>無料でサイト診断をしています。</strong></p>
+        <p>今あるホームページやSNSを拝見して、「ここを直すと問い合わせが増えそう」という点を3つほどお伝えします。サイトがまだない方は、何から始めるべきかをお伝えします。</p>
+        <p>あわせて、これまでの制作実績も個別にお送りします。</p>
+        <p>診断は無料です。そのあと営業のご連絡をすることもありません。</p>
+      </div>
+      <div class="final-actions">
+        <a class="btn btn--lg btn--full" href="#line" data-cta="final">LINEで無料診断を受ける</a>
+        <p class="btn-note">登録後、簡単な質問にお答えいただくだけです<br>しつこい連絡はしません／ブロックはいつでもどうぞ</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">コンパス制作室</p>
+        <div class="foot-info">
+          <p>屋号：コンパス制作室　代表：佐々木 直人（架空のサンプルです）</p>
+          <p>お問い合わせ: hello@example.com</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="フッターメニュー">
+        <a href="#privacy">プライバシーポリシー</a>
+        <a href="#threads" target="_blank" rel="noopener">Threads</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>※ 所在地はご請求に応じて遅滞なく開示いたします。</p>
+      <p>&copy; 2026 コンパス制作室</p>
+    </div>
+  </div>
+</footer>
+
+<!-- モバイル追従CTA -->
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn" href="#line" data-cta="sticky">無料でサイト診断を受ける</a>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    document.querySelectorAll('.fade').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.fade').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var bar = document.getElementById('mobileCta');
+  var finalCta = document.getElementById('cta');
+  var ticking = false;
+
+  function updateBar() {
+    var passedHero = window.scrollY > window.innerHeight * 0.6;
+    var atFinal = finalCta.getBoundingClientRect().top < window.innerHeight;
+    bar.classList.toggle('show', passedHero && !atFinal);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { window.requestAnimationFrame(updateBar); ticking = true; }
+  }, { passive: true });
+  updateBar();
+
+  document.querySelectorAll('[data-cta]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'line_cta_click', { cta_location: el.dataset.cta });
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
